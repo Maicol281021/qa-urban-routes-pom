@@ -95,10 +95,13 @@ class UrbanRoutesPage:
         to_field.send_keys(to_address)
 
     def select_plan(self):
-        comfort = self.wait.until(
+        self.wait.until(
+            EC.element_to_be_clickable(self.ORDER_TAXI_BUTTON)
+        ).click()
+
+        self.wait.until(
             EC.element_to_be_clickable(self.COMFORT_TARIFF)
-        )
-        comfort.click()
+        ).click()
 
     def fill_phone_number(self, phone):
         self.wait.until(
