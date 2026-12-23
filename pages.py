@@ -2,7 +2,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-
+from selenium.webdriver.common.keys import Keys
 
 class UrbanRoutesPage:
 
@@ -127,10 +127,6 @@ class UrbanRoutesPage:
             EC.element_to_be_clickable(self.SMS_CONFIRM_BUTTON)
         ).click()
 
-        self.wait.until(
-            EC.element_to_be_clickable(self.SMS_CONFIRM_BUTTON)
-        ).click()
-
     def fill_card(self, card_number, card_code):
         self.wait.until(
             EC.element_to_be_clickable(self.PAYMENT_MODAL_BUTTON)
@@ -149,6 +145,7 @@ class UrbanRoutesPage:
             EC.visibility_of_element_located(self.CARD_CODE_FIELD)
         )
         code_field.send_keys(card_code)
+        code_field.send_keys(Keys.TAB)
 
         self.wait.until(
             EC.element_to_be_clickable(self.ADD_CARD_CONFIRM_BUTTON)
@@ -202,6 +199,27 @@ class UrbanRoutesPage:
         return self.wait.until(
             EC.visibility_of_element_located(self.ICE_CREAM_QUANTITY)
         ).text
+
+    def get_from_address(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.FROM_FIELD)
+        ).get_property("value")
+
+    def get_to_address(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.TO_FIELD)
+        ).get_property("value")
+
+    def get_comment(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.COMMENT_FIELD)
+        ).get_property("value")
+
+    def is_blanket_selected(self):
+        return self.wait.until(
+            EC.visibility_of_element_located(self.BLANKET_SWITCH_STATUS)
+        ).is_selected()
+
 
     def is_car_search_modal_visible(self):
         return self.wait.until(
